@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>¿Quiere ser mi Valentine?</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#ff758c,#ff7eb3);
+    overflow:hidden;
+}
+
+/* tarjeta */
+
+.card{
+    background:white;
+    padding:50px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 20px 60px rgba(0,0,0,.25);
+    position:relative;
+    max-width:90%;
+}
+
+h1{
+    color:#ff4d6d;
+    font-size:34px;
+    margin-bottom:20px;
+}
+
+/* botones */
+
+.buttons{
+    position:relative;
+}
+
+button{
+    padding:14px 28px;
+    font-size:20px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    margin:10px;
+}
+
+.yes{
+    background:#ff4d6d;
+    color:white;
+    transition:.3s;
+}
+
+.yes:hover{
+    transform:scale(1.15);
+}
+
+.no{
+    background:#eee;
+    position:absolute;
+}
+
+/* corazones flotando */
+
+.heart{
+    position:absolute;
+    font-size:20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-10vh);
+        opacity:0;
+    }
+}
+
+/* pantalla cuando dice que sí */
+
+.yes-screen{
+    position:fixed;
+    height:100vh;
+    width:100%;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    color:white;
+    font-size:40px;
+    text-align:center;
+    animation: fadeIn .8s;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>💖 Solecito, ¿Quieres ser mi Valentine? 💖</h1>
+
+    <div class="buttons">
+        <button class="yes" onclick="sayYes()">Sí 😍</button>
+        <button class="no" id="noBtn">No 😢</button>
+    </div>
+</div>
+
+
+<script>
+
+// botón que se escapa
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", () => {
+    noBtn.style.top = Math.random()*80 + "%";
+    noBtn.style.left = Math.random()*80 + "%";
+});
+
+function sayYes(){
+    document.body.innerHTML = `
+    <div class="yes-screen">
+        <div>💘😍</div>
+        <div>Sabía que diría que sí</div>
+        <div style="font-size:25px;margin-top:20px;">
+            Prometo hacerte muy feliz ❤️
+        </div>
+    </div>
+    `;
+}
+
+// corazones
+setInterval(()=>{
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="💖";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*25+10)+"px";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),6000);
+},250);
+
+</script>
+
+</body>
+</html>
